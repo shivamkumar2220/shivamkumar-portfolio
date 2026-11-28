@@ -7,7 +7,7 @@
 <meta property="og:title" content="Shivam Kumar — Portfolio">
 <meta property="og:description" content="Full-stack and AI/ML developer. CampusFix, Fitness Tracker, Exam Seat Finder.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23111a2b%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2728%27 text-anchor=%27middle%27 fill=%27%23ffffff%27%3ESK%3C/text%3E%3C/svg%3E">
-<title>Shivam Kumar</title>
+<title>Shivam Kumar · Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -47,7 +47,7 @@ body {
 }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 820px; margin: 0 auto; padding-block: 56px 72px; display: flex; flex-direction: column; gap: 64px; }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 48px 72px; display: flex; flex-direction: column; gap: 64px; }
 
 /* Hero */
 .hero { display: flex; flex-direction: column; gap: 20px; }
@@ -63,7 +63,7 @@ h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 9vw, 
 .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* Sections */
-section { display: flex; flex-direction: column; gap: 22px; }
+section { scroll-margin-top: 72px; display: flex; flex-direction: column; gap: 22px; }
 .label { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; display: flex; align-items: center; gap: 12px; }
 .label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 h2 { font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: -0.02em; margin: 0; }
@@ -122,22 +122,221 @@ footer { font-family: var(--mono); font-size: 12px; color: var(--muted); text-al
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: border-color .15s, color .15s, background .15s; }
 }
+
+/* ---- Added: nav, welcome, stats, tech stack ---- */
+.topnav { position: sticky; top: 0; z-index: 10; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.topnav .in { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.logo { font: 800 18px var(--display); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.topnav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.topnav ul::-webkit-scrollbar { display: none; }
+.topnav ul a { font: 500 14px var(--body); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+.topnav ul a:hover { color: var(--ink); background: var(--surface); }
+.theme { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; flex: none; }
+.theme svg { width: 16px; height: 16px; }
+
+.welcome { font-family: var(--mono); font-size: 14px; color: var(--accent); margin: 0; }
+.typed { color: var(--ink); font-weight: 600; }
+.typed::after { content: "|"; margin-left: 2px; color: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.quick div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.quick b { display: block; font: 800 26px var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.quick span { font-size: 13px; color: var(--muted); }
+
+/* Coding stats */
+.stats { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card-head h3 { font-size: 19px; display: flex; align-items: center; gap: 8px; }
+.card-head h3 img { width: 22px; height: 22px; }
+.lc-top { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.ring { position: relative; width: 120px; height: 120px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring .c b { font: 800 28px var(--display); line-height: 1; font-variant-numeric: tabular-nums; }
+.ring .c span { font-size: 12px; color: var(--muted); }
+.diff { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.bar-row .t { display: flex; justify-content: space-between; }
+.bar-row .t b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.bar-row .t span { color: var(--muted); font-weight: 400; }
+.track { height: 7px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.fill { height: 100%; border-radius: 99px; width: 0; transition: width 1s ease; }
+.easy { --c: #1aa37a; } .med { --c: #e39b1b; } .hard { --c: #e0485a; }
+.fill { background: var(--c, var(--accent)); }
+.mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mini div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.mini b { display: block; font: 700 18px var(--display); font-variant-numeric: tabular-nums; }
+.mini span { font-size: 12px; color: var(--muted); }
+.topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.topics .tag b { font-weight: 500; opacity: .7; margin-left: 4px; }
+.sub { font-size: 12px; color: var(--muted); margin: 0; font-family: var(--mono); }
+.langs { display: flex; flex-direction: column; gap: 10px; }
+.langbar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.langbar i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); margin-right: 6px; }
+.contrib { width: 100%; border-radius: 8px; border: 1px solid var(--line); padding: 8px; background: #fff; }
+
+/* Tech stack */
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.stack-group h4 { margin: 0 0 10px; font: 600 13px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px 9px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; font-weight: 500; }
+.chip img { width: 22px; height: 22px; }
+.chip .dot { width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 700 11px var(--mono); }
+.chip:hover { border-color: var(--accent); }
+.inv { }
+:root[data-theme="dark"] .inv { filter: invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .inv { filter: invert(1); } }
+
+.reveal { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .chip, .proj, .card { transition: border-color .15s, transform .15s; }
+  .chip:hover, .proj:hover { transform: translateY(-2px); }
+}
+@media (max-width: 700px) {
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topnav ul { display: none; }
+}
 </style>
 </head>
 <body>
-<main class="wrap">
+<nav class="topnav" aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top">SK<span style="color:var(--accent)">.</span></a>
+    <ul>
+      <li><a href="#stats">Coding stats</a></li>
+      <li><a href="#stack">Tech stack</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+<main class="wrap" id="top">
   <header class="hero">
     <div class="status">Open to internships · Greater Noida, India</div>
+    <p class="welcome">Hi, welcome to my portfolio. I'm a <span class="typed" id="typed">Full-Stack Developer</span></p>
     <h1>Shivam Kumar</h1>
     <p class="lede">B.Tech CSE (AI &amp; ML) student at Galgotias University. I build <strong>full-stack web apps</strong> in Python and Java, and I'm going deeper into <strong>machine learning, LLMs and agentic AI</strong>.</p>
     <nav class="links" aria-label="Profiles">
       <a class="btn primary" href="https://github.com/shivamkumar2220" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/shivam-kumar-889159361" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://leetcode.com/u/shivamjee2121/" target="_blank" rel="noopener">LeetCode ↗</a>
       <a class="btn" href="#contact">Contact</a>
     </nav>
+    <div class="quick" aria-label="At a glance">
+      <div><b data-lc="all">265</b><span>LeetCode solved</span></div>
+      <div><b data-lc="rating">1722</b><span>Contest rating</span></div>
+      <div><b data-gh="repos">11</b><span>GitHub repos</span></div>
+      <div><b>1+ yr</b><span>Industry experience</span></div>
+    </div>
   </header>
 
-  <section aria-labelledby="proj-h">
+  <section id="stats" class="reveal" aria-labelledby="stats-h">
+    <p class="label">Problem solving</p>
+    <h2 id="stats-h">Coding stats</h2>
+    <div class="stats">
+      <article class="card">
+        <div class="card-head">
+          <h3>LeetCode</h3>
+          <a class="repo" href="https://leetcode.com/u/shivamjee2121/" target="_blank" rel="noopener">@shivamjee2121 ↗</a>
+        </div>
+        <div class="lc-top">
+          <div class="ring" aria-label="Problems solved">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle class="arc" data-arc="easy" cx="60" cy="60" r="52" fill="none" stroke="#1aa37a" stroke-width="10" stroke-dasharray="0 326.7" style="transition:stroke-dasharray 1.2s ease"/><circle class="arc" data-arc="medium" cx="60" cy="60" r="52" fill="none" stroke="#e39b1b" stroke-width="10" stroke-dasharray="0 326.7" style="transition:stroke-dasharray 1.2s ease"/><circle class="arc" data-arc="hard" cx="60" cy="60" r="52" fill="none" stroke="#e0485a" stroke-width="10" stroke-dasharray="0 326.7" style="transition:stroke-dasharray 1.2s ease"/></svg>
+            <div class="c"><b data-lc="all">265</b><span>solved</span></div>
+          </div>
+          <div class="diff">
+            <div class="bar-row easy"><div class="t"><b>Easy</b><b><span data-lc="easy">102</span> <span>/ <span data-lc="easyT">978</span></span></b></div><div class="track"><div class="fill" data-bar="easy"></div></div></div>
+            <div class="bar-row med"><div class="t"><b>Medium</b><b><span data-lc="medium">139</span> <span>/ <span data-lc="mediumT">2152</span></span></b></div><div class="track"><div class="fill" data-bar="medium"></div></div></div>
+            <div class="bar-row hard"><div class="t"><b>Hard</b><b><span data-lc="hard">24</span> <span>/ <span data-lc="hardT">994</span></span></b></div><div class="track"><div class="fill" data-bar="hard"></div></div></div>
+          </div>
+        </div>
+        <div class="mini">
+          <div><b data-lc="rating">1722</b><span>Contest rating</span></div>
+          <div><b>Top 12.6%</b><span>Globally</span></div>
+          <div><b>9</b><span>Contests</span></div>
+          <div><b>108</b><span>Active days</span></div>
+        </div>
+        <div>
+          <p class="sub" style="margin-bottom:8px">Most-solved topics · solved mostly in Java</p>
+          <div class="topics">
+            <span class="tag">Array<b>131</b></span><span class="tag">Dynamic Programming<b>62</b></span><span class="tag">String<b>61</b></span><span class="tag">Math<b>48</b></span><span class="tag">Hash Table<b>36</b></span><span class="tag">Two Pointers<b>32</b></span><span class="tag">Sorting<b>32</b></span><span class="tag">Binary Search<b>25</b></span><span class="tag">Stack<b>25</b></span><span class="tag">Greedy<b>21</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>GitHub</h3>
+          <a class="repo" href="https://github.com/shivamkumar2220" target="_blank" rel="noopener">@shivamkumar2220 ↗</a>
+        </div>
+        <div class="mini" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><b data-gh="repos">11</b><span>Public repos</span></div>
+          <div><b data-gh="followers">1</b><span>Followers</span></div>
+        </div>
+        <div class="langs">
+          <p class="sub">Languages across my repos</p>
+          <div class="langbar" id="langbar"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div>
+          <p class="sub" style="margin-bottom:8px">Contributions this year</p>
+          <img class="contrib" src="https://ghchart.rshah.org/2b55d9/shivamkumar2220" alt="GitHub contribution chart for shivamkumar2220" loading="lazy" onerror="this.parentNode.style.display='none'">
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="stack" class="reveal" aria-labelledby="stack-h">
+    <p class="label">What I work with</p>
+    <h2 id="stack-h">Tech stack</h2>
+    <div class="stack">
+      <div class="stack-group"><h4>Languages</h4><div class="chips">
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="">Java</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">Python</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="">C++</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="">JavaScript</span>
+      </div></div>
+      <div class="stack-group"><h4>Frontend</h4><div class="chips">
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="">HTML5</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="">CSS3</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/thymeleaf/thymeleaf-original.svg" alt="">Thymeleaf</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flutter/flutter-original.svg" alt="">Flutter</span>
+      </div></div>
+      <div class="stack-group"><h4>Backend &amp; databases</h4><div class="chips">
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="">Spring Boot</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">FastAPI</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="">MySQL</span>
+        <span class="chip"><span class="dot">JWT</span>JWT Auth</span>
+      </div></div>
+      <div class="stack-group"><h4>AI / ML</h4><div class="chips">
+        <span class="chip"><span class="dot">ML</span>ML fundamentals</span>
+        <span class="chip"><span class="dot">AI</span>LLMs</span>
+        <span class="chip"><span class="dot">AG</span>Agentic AI</span>
+      </div></div>
+      <div class="stack-group"><h4>Tools &amp; platforms</h4><div class="chips">
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="">Git</span>
+        <span class="chip"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="">GitHub</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/maven/maven-original.svg" alt="">Maven</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="">pytest</span>
+        <span class="chip"><img class="inv" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="">Vercel</span>
+        <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="">Linux</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal" aria-labelledby="proj-h">
     <p class="label">Selected work</p>
     <h2 id="proj-h">Projects</h2>
     <div class="projects">
@@ -193,7 +392,7 @@ footer { font-family: var(--mono); font-size: 12px; color: var(--muted); text-al
     </div>
   </section>
 
-  <section aria-labelledby="exp-h">
+  <section id="experience" class="reveal" aria-labelledby="exp-h">
     <p class="label">Background</p>
     <h2 id="exp-h">Experience &amp; education</h2>
     <div class="rows">
@@ -222,19 +421,6 @@ footer { font-family: var(--mono); font-size: 12px; color: var(--muted); text-al
     </div>
   </section>
 
-  <section aria-labelledby="skills-h">
-    <p class="label">Toolkit</p>
-    <h2 id="skills-h">Skills</h2>
-    <div class="skills">
-      <div class="skill"><h4>Languages</h4><div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">C++</span></div></div>
-      <div class="skill"><h4>Web</h4><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">FastAPI</span><span class="tag">Spring Boot</span></div></div>
-      <div class="skill"><h4>Databases</h4><div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Spring Data JPA</span></div></div>
-      <div class="skill"><h4>AI / ML</h4><div class="tags"><span class="tag">ML fundamentals</span><span class="tag">LLMs</span><span class="tag">Agentic AI</span></div></div>
-      <div class="skill"><h4>Core CS</h4><div class="tags"><span class="tag">DSA in Java</span><span class="tag">OOP</span></div></div>
-      <div class="skill"><h4>Tools</h4><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Maven</span><span class="tag">pytest</span><span class="tag">Vercel</span><span class="tag">SolidWorks</span></div></div>
-    </div>
-  </section>
-
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Let’s talk</h2>
     <p>Looking for software and AI/ML internship opportunities. The quickest way to reach me is email.</p>
@@ -246,7 +432,7 @@ footer { font-family: var(--mono); font-size: 12px; color: var(--muted); text-al
     </div>
   </section>
 
-  <footer>© 2026 Shivam Kumar</footer>
+  <footer>© 2026 Shivam Kumar · Built with HTML, CSS &amp; JS</footer>
 </main>
 
 <script>
@@ -259,6 +445,97 @@ document.getElementById('copy').addEventListener('click', function () {
   }
   try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, select); } catch (e) { select(); }
 });
+
+/* Theme toggle */
+(function () {
+  var root = document.documentElement, key = 'theme';
+  try { var saved = localStorage.getItem(key); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+
+/* Typing welcome */
+(function () {
+  var el = document.getElementById('typed');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var words = ['Full-Stack Developer', 'Java & DSA Enthusiast', 'AI / ML Learner', 'Problem Solver'], i = 0, j = words[0].length, del = true;
+  setTimeout(function tick() {
+    var w = words[i];
+    el.textContent = w.slice(0, j);
+    if (del) { j--; if (j < 0) { del = false; i = (i + 1) % words.length; j = 0; } }
+    else { j++; if (j > words[i].length) { del = true; setTimeout(tick, 1600); return; } }
+    setTimeout(tick, del ? 40 : 85);
+  }, 2200);
+})();
+
+/* LeetCode: baked-in numbers, refreshed live when a public stats API answers */
+(function () {
+  var s = { all: 265, easy: 102, medium: 139, hard: 24, easyT: 978, mediumT: 2152, hardT: 994, totalQ: 4124 };
+  function paint() {
+    ['all', 'easy', 'medium', 'hard', 'easyT', 'mediumT', 'hardT'].forEach(function (k) {
+      document.querySelectorAll('[data-lc="' + k + '"]').forEach(function (n) { n.textContent = s[k]; });
+    });
+    ['easy', 'medium', 'hard'].forEach(function (k) {
+      var b = document.querySelector('[data-bar="' + k + '"]'); if (b) b.style.width = Math.max(2, s[k] / s[k + 'T'] * 100) + '%';
+    });
+    /* donut: share of Easy / Medium / Hard among solved problems */
+    var C = 326.7, gap = 3, off = 0;
+    ['easy', 'medium', 'hard'].forEach(function (k) {
+      var len = s[k] / s.all * C, a = document.querySelector('[data-arc="' + k + '"]');
+      a.setAttribute('stroke-dasharray', Math.max(0, len - gap) + ' ' + C);
+      a.setAttribute('stroke-dashoffset', -off); off += len;
+    });
+  }
+  requestAnimationFrame(function () { setTimeout(paint, 150); });
+  var ctl = 'AbortController' in window ? new AbortController() : null;
+  if (ctl) setTimeout(function () { ctl.abort(); }, 6000);
+  fetch('https://leetcode-stats-api.herokuapp.com/shivamjee2121', ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d || d.status !== 'success' || !d.totalSolved) return;
+      s.all = d.totalSolved; s.easy = d.easySolved; s.medium = d.mediumSolved; s.hard = d.hardSolved;
+      s.easyT = d.totalEasy; s.mediumT = d.totalMedium; s.hardT = d.totalHard; s.totalQ = d.totalQuestions;
+      paint();
+    }).catch(function () {});
+})();
+
+/* GitHub: live repos, followers and language mix */
+(function () {
+  var palette = { Java: '#b07219', Python: '#3572A5', JavaScript: '#e5c62a', HTML: '#e34c26', CSS: '#663399', 'C++': '#f34b7d', Dart: '#00B4AB', TypeScript: '#3178c6' };
+  function draw(langs) {
+    var total = 0, k; for (k in langs) total += langs[k];
+    var bar = document.getElementById('langbar'), leg = document.getElementById('legend'); bar.innerHTML = ''; leg.innerHTML = '';
+    Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; }).forEach(function (l) {
+      var pct = langs[l] / total * 100, c = palette[l] || '#8a94a6';
+      var i = document.createElement('i'); i.style.width = pct + '%'; i.style.background = c; i.title = l; bar.appendChild(i);
+      var sp = document.createElement('span'); sp.style.setProperty('--dot', c); sp.textContent = l + ' ' + Math.round(pct) + '%'; leg.appendChild(sp);
+    });
+  }
+  draw({ Python: 3, Java: 3, JavaScript: 1, HTML: 1 });
+  var u = 'shivamkumar2220';
+  fetch('https://api.github.com/users/' + u).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    document.querySelectorAll('[data-gh="repos"]').forEach(function (n) { n.textContent = d.public_repos; });
+    document.querySelectorAll('[data-gh="followers"]').forEach(function (n) { n.textContent = d.followers; });
+  }).catch(function () {});
+  fetch('https://api.github.com/users/' + u + '/repos?per_page=100').then(function (r) { return r.ok ? r.json() : null; }).then(function (rs) {
+    if (!rs || !rs.length) return; var l = {};
+    rs.forEach(function (r) { if (!r.fork && r.language) l[r.language] = (l[r.language] || 0) + 1; });
+    if (Object.keys(l).length) draw(l);
+  }).catch(function () {});
+})();
+
+/* Reveal on scroll */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 });
+  els.forEach(function (e) { io.observe(e); });
+})();
 </script>
 </body>
 </html>
