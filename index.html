@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shivam Kumar — B.Tech CSE (AI & ML) student and full-stack developer. Projects, experience and skills.">
+<meta property="og:title" content="Shivam Kumar — Portfolio">
+<meta property="og:description" content="Full-stack and AI/ML developer. CampusFix, Fitness Tracker, Exam Seat Finder.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23111a2b%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2728%27 text-anchor=%27middle%27 fill=%27%23ffffff%27%3ESK%3C/text%3E%3C/svg%3E">
+<title>Shivam Kumar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column; projects as a repo-style list, each with its real stack and a link to GitHub */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #111a2b;
+  --muted: #586378;
+  --line: #dde2ea;
+  --accent: #2b55d9;
+  --accent-soft: #e6ecfd;
+  --ok: #1f8a5b;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1320; --surface: #141c2c; --ink: #e8ecf4; --muted: #9aa5ba; --line: #263148;
+    --accent: #7c9bff; --accent-soft: #1c2747; --ok: #4cc38a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1320; --surface: #141c2c; --ink: #e8ecf4; --muted: #9aa5ba; --line: #263148;
+  --accent: #7c9bff; --accent-soft: #1c2747; --ok: #4cc38a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 56px 72px; display: flex; flex-direction: column; gap: 64px; }
+
+/* Hero */
+.hero { display: flex; flex-direction: column; gap: 20px; }
+.status { font-family: var(--mono); font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 9vw, 84px); line-height: .95; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.lede { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 60ch; margin: 0; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { font: 500 14px var(--body); display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Sections */
+section { display: flex; flex-direction: column; gap: 22px; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; display: flex; align-items: center; gap: 12px; }
+.label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+h2 { font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: -0.02em; margin: 0; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; margin: 0; }
+
+/* Projects */
+.projects { display: flex; flex-direction: column; gap: 16px; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.proj.featured { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.repo { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.proj p { margin: 0; color: var(--muted); }
+.proj ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+/* Priority scale: the real CampusFix scoring */
+.scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-family: var(--mono); font-size: 12px; }
+.scale div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.scale b { font-family: var(--body); font-size: 13px; color: var(--ink); }
+.scale span { color: var(--muted); }
+.others { color: var(--muted); margin: 0; }
+.others b { color: var(--ink); font-weight: 600; }
+
+/* Timeline rows */
+.rows { display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding-block: 18px; border-top: 1px solid var(--line); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.when { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.row h3 { font-size: 19px; }
+.row .org { color: var(--muted); margin: 2px 0 0; }
+.row p { margin: 8px 0 0; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.skill h4 { margin: 0; font: 600 14px var(--body); }
+
+/* Contact */
+.contact { background: var(--ink); color: var(--bg); border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.contact h2 { color: var(--bg); }
+.contact p { margin: 0; opacity: .8; max-width: 52ch; }
+.email { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.email code { font-family: var(--mono); font-size: 15px; background: rgba(127,127,127,.18); padding: 8px 12px; border-radius: 8px; user-select: all; overflow-wrap: anywhere; }
+.contact .btn { background: transparent; color: var(--bg); border-color: rgba(127,127,127,.5); }
+.contact .btn:hover { border-color: var(--bg); color: var(--bg); }
+footer { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; }
+
+@media (max-width: 600px) {
+  .wrap { padding-block: 36px 48px; gap: 48px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  .scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proj, .contact { padding: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: border-color .15s, color .15s, background .15s; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="status">Open to internships · Greater Noida, India</div>
+    <h1>Shivam Kumar</h1>
+    <p class="lede">B.Tech CSE (AI &amp; ML) student at Galgotias University. I build <strong>full-stack web apps</strong> in Python and Java, and I'm going deeper into <strong>machine learning, LLMs and agentic AI</strong>.</p>
+    <nav class="links" aria-label="Profiles">
+      <a class="btn primary" href="https://github.com/shivamkumar2220" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/shivam-kumar-889159361" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="proj-h">
+    <p class="label">Selected work</p>
+    <h2 id="proj-h">Projects</h2>
+    <div class="projects">
+
+      <article class="proj featured">
+        <div class="proj-head">
+          <h3>CampusFix</h3>
+          <a class="repo" href="https://github.com/shivamkumar2220/CampusFix" target="_blank" rel="noopener">shivamkumar2220/CampusFix ↗</a>
+        </div>
+        <p>A campus issue management system. Students report problems like Wi-Fi, lab PCs, projectors and electrical faults; staff fix them; admins oversee everything.</p>
+        <ul>
+          <li>JWT + bcrypt login with role-based access for students, staff and admins.</li>
+          <li>Every complaint is auto-categorised, routed to the IT or Maintenance team, and checked against similar open complaints to flag a common incident.</li>
+          <li>An APScheduler job runs every 15 minutes: overdue complaints get a reminder, then escalate.</li>
+          <li>Parameterised SQL, Pydantic validation and pytest tests for auth, RBAC, priority and SLA logic.</li>
+        </ul>
+        <div class="scale" aria-label="CampusFix priority levels and SLA deadlines">
+          <div><b>Critical</b><span>SLA 4 h</span></div>
+          <div><b>High</b><span>SLA 24 h</span></div>
+          <div><b>Medium</b><span>SLA 48 h</span></div>
+          <div><b>Low</b><span>SLA 72 h</span></div>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">APScheduler</span><span class="tag">pytest</span><span class="tag">JavaScript</span></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head">
+          <h3>Fitness Tracker</h3>
+          <a class="repo" href="https://github.com/shivamkumar2220/fitness-tracker-springboot" target="_blank" rel="noopener">fitness-tracker-springboot ↗</a>
+        </div>
+        <p>A Spring Boot web app with separate user and admin dashboards. Users log workouts, see their progress as charts and join challenges; admins manage users and content.</p>
+        <ul>
+          <li>Layered MVC design: controllers, services and Spring Data JPA repositories.</li>
+          <li>Progress charts with Chart.js, server-rendered pages with Thymeleaf, built with Maven and tested with JUnit.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">Thymeleaf</span><span class="tag">Chart.js</span><span class="tag">JUnit</span></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head">
+          <h3>Exam Seat Finder</h3>
+          <a class="repo" href="https://github.com/shivamkumar2220/exam-seat-finder" target="_blank" rel="noopener">exam-seat-finder ↗</a>
+        </div>
+        <p>A small website for Galgotias students: open the exam seating-plan spreadsheet and find your room and seat by admission number or name.</p>
+        <ul>
+          <li>Handles 30,000+ entries across every exam shift, with automatic column detection.</li>
+          <li>Privacy-first: the file is read inside the browser and never uploaded or stored. Deployed on Vercel.</li>
+        </ul>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SheetJS</span><span class="tag">Vercel</span></div>
+      </article>
+
+      <p class="others"><b>Also built:</b> Medical Portal (Flutter) · Student Management System · Multi-Client Chat Server (Java) · Coaxial propeller 3D model with aerodynamic simulation (SolidWorks)</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <p class="label">Background</p>
+    <h2 id="exp-h">Experience &amp; education</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="when">Jan 2025 – Mar 2026</div>
+        <div>
+          <h3>Senior Web Developer</h3>
+          <p class="org">AppSpine Software</p>
+          <p>Worked on a UK-based doctor and hospital management web and mobile app for tracking clients’ health records and appointments, building user-friendly interfaces and secure data handling for patient workflows.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2024 – 2028</div>
+        <div>
+          <h3>B.Tech, Computer Science Engineering (AI/ML)</h3>
+          <p class="org">Galgotias University, Greater Noida</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2022 – 2024</div>
+        <div>
+          <h3>Intermediate of Arts</h3>
+          <p class="org">Rajdeo Singh College, Siwan, Bihar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <p class="label">Toolkit</p>
+    <h2 id="skills-h">Skills</h2>
+    <div class="skills">
+      <div class="skill"><h4>Languages</h4><div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">C++</span></div></div>
+      <div class="skill"><h4>Web</h4><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">FastAPI</span><span class="tag">Spring Boot</span></div></div>
+      <div class="skill"><h4>Databases</h4><div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Spring Data JPA</span></div></div>
+      <div class="skill"><h4>AI / ML</h4><div class="tags"><span class="tag">ML fundamentals</span><span class="tag">LLMs</span><span class="tag">Agentic AI</span></div></div>
+      <div class="skill"><h4>Core CS</h4><div class="tags"><span class="tag">DSA in Java</span><span class="tag">OOP</span></div></div>
+      <div class="skill"><h4>Tools</h4><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Maven</span><span class="tag">pytest</span><span class="tag">Vercel</span><span class="tag">SolidWorks</span></div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Let’s talk</h2>
+    <p>Looking for software and AI/ML internship opportunities. The quickest way to reach me is email.</p>
+    <div class="email">
+      <code id="mail">shivamkumarstudy60@gmail.com</code>
+      <a class="btn" href="mailto:shivamkumarstudy60@gmail.com">Send email ↗</a>
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/shivam-kumar-889159361" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Shivam Kumar</footer>
+</main>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var btn = this, text = document.getElementById('mail').textContent;
+  function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
+  function select() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected, press Ctrl+C');
+  }
+  try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, select); } catch (e) { select(); }
+});
+</script>
+</body>
+</html>
